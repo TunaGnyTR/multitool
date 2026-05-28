@@ -1,0 +1,168 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Tek tema: Space Dark ─────────────────────────────────────────────────── */
+:root,
+.dark,
+.space {
+  --bg-color: #050514;
+  --text-color: #e2e8f0;
+  --card-bg: rgba(20, 20, 35, 0.4);
+  --nav-bg: rgba(10, 10, 25, 0.6);
+  --border-color: rgba(139, 92, 246, 0.3);
+  --accent-color: #a78bfa;
+  --glow-color: rgba(139, 92, 246, 0.6);
+  --glass-bg: rgba(30, 20, 60, 0.25);
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  overflow-x: hidden;
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* ─── Glass panel ──────────────────────────────────────────────────────────── */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-color);
+}
+
+.glass-panel {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.glass-panel:hover {
+  box-shadow: 0 0 20px var(--glow-color);
+}
+
+.neon-text {
+  text-shadow: 0 0 10px var(--glow-color);
+}
+
+/* ─── Starfield ────────────────────────────────────────────────────────────── */
+.starfield-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.stars {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: transparent;
+  box-shadow: inset 0 0 0 2000px rgba(5, 5, 20, 0.8);
+}
+
+/* ─── Animations ───────────────────────────────────────────────────────────── */
+@keyframes orbit-rotate {
+  0%   { transform: translate(-50%, -50%) rotate(0deg); }
+  100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes wave-shift {
+  0%   { transform: translateX(0) translateZ(0) scaleY(1); }
+  50%  { transform: translateX(-25%) translateZ(0) scaleY(1.1); }
+  100% { transform: translateX(-50%) translateZ(0) scaleY(1); }
+}
+
+/* ─── Solar system ─────────────────────────────────────────────────────────── */
+.solar-system {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotateX(70deg) rotateY(-10deg);
+  transform-style: preserve-3d;
+  pointer-events: none;
+  opacity: 0.8;
+}
+
+.orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 50%;
+  animation: orbit-rotate linear infinite;
+  transform-style: preserve-3d;
+}
+
+.orbit-1 { width: 300px; height: 300px; animation-duration: 20s; }
+.orbit-2 { width: 450px; height: 450px; animation-duration: 35s; }
+.orbit-3 { width: 650px; height: 650px; animation-duration: 55s; }
+.orbit-4 { width: 900px; height: 900px; border: 1px dashed rgba(255, 255, 255, 0.03); animation-duration: 90s; }
+
+.planet {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) rotateX(-70deg) rotateY(10deg);
+}
+
+.sun-core {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotateX(-70deg) rotateY(10deg);
+  width: 100px;
+  height: 100px;
+  background: radial-gradient(circle at 30% 30%, #fff 0%, #ffe259 20%, #ffa751 60%, #ff5722 100%);
+  border-radius: 50%;
+  box-shadow: 0 0 60px 20px rgba(255, 167, 81, 0.5), 0 0 120px 40px rgba(255, 87, 34, 0.3);
+}
+
+/* ─── Wave animation ───────────────────────────────────────────────────────── */
+.wave-container {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 200vw;
+  height: 250px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.wave {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 200px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%236366f1' fill-opacity='1' d='M0,192L48,197.3C96,203,192,213,288,229.3C384,245,480,272,576,266.7C672,261,768,229,864,192C960,155,1056,112,1152,106.7C1248,101,1344,133,1392,149.3L1440,160L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E") repeat-x;
+  background-size: 50vw 100%;
+  animation: wave-shift 20s infinite linear;
+  transform-origin: bottom center;
+}
+
+.wave-1 {
+  bottom: 0;
+  opacity: 0.15;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%238b5cf6' fill-opacity='1' d='M0,256L48,229.3C96,203,192,149,288,149.3C384,149,480,203,576,213.3C672,224,768,192,864,170.7C960,149,1056,139,1152,149.3C1248,160,1344,192,1392,208L1440,224L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E");
+  animation: wave-shift 25s infinite linear reverse;
+}
+
+.wave-2 {
+  bottom: -20px;
+  opacity: 0.1;
+  animation-duration: 35s;
+}
+
+.wave-3 {
+  bottom: -40px;
+  opacity: 0.05;
+  animation-duration: 45s;
+  animation-direction: reverse;
+}
